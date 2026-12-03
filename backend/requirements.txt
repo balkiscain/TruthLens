@@ -1,0 +1,8 @@
+# TruthLens backend — runtime dependencies (kept minimal: no ML/NLP/DB yet)
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic-settings>=2.2
+
+# dev / test
+pytest>=8.0
+httpx>=0.27  # required by fastapi.testclient.TestClient
