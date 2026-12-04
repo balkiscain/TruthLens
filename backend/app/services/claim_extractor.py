@@ -78,7 +78,7 @@ def _rules(predicate: str, opinion: str, vague: str, instruction: str, reference
 
 _RULES = {
     'en': _rules(
-        r'is|are|was|were|has|have|had|can|will|did|does|do|discovered|developed|built|opened|closed|reported|published|launched|rose|fell|increased|decreased|reached|recorded|sold|won|lasts?|boils?|freezes?|orbits?|contains?|weighs?|measures?|takes?|holds?|employs?|produces?|lives?|moved|grows?|causes?',
+        r'is|are|was|were|has|have|had|can|will|did|does|do|discovered|developed|built|opened|closed|reported|published|launched|used|rose|fell|increased|decreased|reached|recorded|sold|won|lasts?|boils?|freezes?|orbits?|contains?|weighs?|measures?|takes?|holds?|employs?|produces?|lives?|moved|grows?|causes?',
         r'i (?:think|feel|believe|love|hate|prefer)|in my opinion|best|worst|wonderful|beautiful|terrible',
         r'some people (?:say|believe)|it is said|people say|rumou?rs? (?:say|suggest)|something|at some point|somehow|allegedly|maybe|probably|might|could',
         r'please|do not|don[’\']t|write|open|close|check|tell|send|read|click|show|stop|remember|imagine|if|would|should|why|what|where|who|how|when|is|are|did|does|can',

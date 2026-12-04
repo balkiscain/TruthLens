@@ -97,3 +97,13 @@ def test_blank_input_has_empty_result():
     result = extract(' \n\t ')
     assert result.claims == result.skipped == result.detected_languages == ()
     assert result.stats.sentences == result.stats.candidates == 0
+
+
+def test_navigation_claim_preserves_text_and_offsets():
+    raw = '  Ancient sailors used the stars to navigate the oceans.  '
+    pre = preprocess_text(raw)
+    result = extract_claims(pre)
+    claim, = result.claims
+    assert claim.text == 'Ancient sailors used the stars to navigate the oceans.'
+    assert claim.language == 'en'
+    assert pre.normalized_text[claim.char_start:claim.char_end] == claim.text

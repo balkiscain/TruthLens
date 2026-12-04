@@ -1,0 +1,35 @@
+/* Design tokens from meta/docs/frontend/agent_style_guide.md. Keep names in sync with the guide. */
+:root {
+  --tl-bg: #0A0E14;
+  --tl-surface: #121924;
+  --tl-surface-raised: #1A2332;
+  --tl-border: #2A3648;
+  --tl-text: #E6EDF5;
+  --tl-text-muted: #A3B0C2;
+  --tl-accent: #5EEAD4;
+  --tl-accent-2: #A78BFA;
+  --tl-caution: #F5C068;
+  --tl-error: #F87171;
+
+  /* Glass layers. Only outer panels blur; nested cards are fill-only because a parent
+     backdrop-filter becomes the backdrop root and a child blur could not see the globe. */
+  --tl-glass-panel: rgba(12, 20, 38, 0.52);
+  --tl-glass-panel-strong: rgba(10, 17, 33, 0.62);
+  --tl-glass-card: rgba(22, 36, 62, 0.34);
+  --tl-glass-card-hover: rgba(34, 54, 90, 0.48);
+  --tl-glass-bubble-user: rgba(30, 62, 92, 0.46);
+  --tl-glass-bubble-agent: rgba(18, 30, 54, 0.40);
+  --tl-glass-inset: rgba(6, 11, 24, 0.42);
+  --tl-glass-border: rgba(130, 200, 235, 0.18);
+  --tl-glass-border-strong: rgba(130, 210, 240, 0.32);
+  --tl-glass-blur: blur(18px) saturate(1.15);
+  --tl-glass-shadow: 0 10px 34px rgba(2, 6, 16, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --tl-glass-sheen: linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 38%);
+
+  --tl-radius-card: 12px;
+  --tl-radius-bubble: 18px;
+  --tl-radius-pill: 999px;
+
+  --tl-font-body: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
+  --tl-font-display: Sora, var(--tl-font-body);
+}

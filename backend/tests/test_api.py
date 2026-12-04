@@ -1,12 +1,29 @@
 """Tests for the Step 1 foundation endpoints (Spec Map: docs.backend.*_req)."""
 
+from types import SimpleNamespace
+
 import pytest
 from fastapi.testclient import TestClient
 
+from app.api.routes import get_pipeline
 from app.config import settings
 from app.main import app
+from app.services.analysis_pipeline import build_default_pipeline
 
 client = TestClient(app)
+
+
+@pytest.fixture(autouse=True)
+def offline_pipeline():
+    """Keep these tests offline even when a developer .env contains real Tavily/GLM keys."""
+    no_keys = SimpleNamespace(
+        tavily_api_key=None, tavily_timeout_seconds=4,
+        glm_api_key=None, glm_base_url='open.bigmodel.cn',
+        glm_model='glm-5.3-flash', glm_timeout_seconds=8,
+    )
+    app.dependency_overrides[get_pipeline] = lambda: build_default_pipeline(no_keys)
+    yield
+    app.dependency_overrides.pop(get_pipeline, None)
 
 
 # health_req TC1 (R1)
@@ -24,9 +41,11 @@ def test_analyze_valid_text_returns_placeholder() -> None:
     response = client.post("/api/analyze", json={"text": text})
     assert response.status_code == 200
     body = response.json()
-    assert body["status"] == "placeholder"
-    assert body["text_length"] == len(text)
-    assert "not implemented" in body["message"].lower()
+    assert body["status"] in {"ok", "degraded"}  # Step 10: real pipeline, no placeholder
+    assert body["input_characters"] == len(text)
+    assert body["language"] == "en"
+    assert "claims" in body and "stages" in body and "disclaimer" in body
+    assert body["claims"], "Step 3 should extract the single factual sentence"
 
 
 # analyze_req TC2 (R2): empty text rejected
