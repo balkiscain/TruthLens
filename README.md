@@ -1,164 +1,109 @@
-# 🌍 TruthLens — AI-Powered Fact-Checking Platform
+# TruthLens — AI-Powered Fact Checking
 
-**From information to evidence. Explore the truth.**
+**TruthLens** is an AI-assisted fact-checking platform developed for the **Nuit de l'Info 2026** challenge, *« Info ou intox ? »*, proposed by A2TS.
 
-TruthLens is an AI-assisted fact-checking platform developed for the **Nuit de l'Info 2026** challenge, *« Info ou intox ? »*, proposed by A2TS.
+Its goal is to help users evaluate the reliability of online information by extracting claims, gathering supporting and contradicting evidence, comparing sources, and explaining the results in an accessible way.
 
-It helps users evaluate the reliability of information by identifying factual claims, retrieving relevant evidence, comparing sources and generating transparent explanations.
+## 🌐 Live Demo
 
-Unlike a conventional fact-checking chatbot, TruthLens combines a structured AI-assisted analysis pipeline with an immersive, interactive 3D exploration experience.
+**Frontend:** https://truth-lens-indol-six.vercel.app
 
-## 🚀 Live Application
+**Backend API:** Deployment in progress.
 
-**Website:** `ADD_YOUR_DEPLOYED_WEBSITE_URL_HERE`
+> The frontend is publicly deployed. Full analysis functionality will be available once the backend is deployed and connected.
 
-**Backend API:** `ADD_YOUR_PUBLIC_BACKEND_URL_HERE`
+## ✨ Features
 
-> The application must be publicly deployed before the jury can test it. Replace these placeholders with the actual working URLs.
-
-## ✨ Main Features
-
-- **Multilingual analysis:** English, French and Modern Standard Arabic.
-- **Factual claim extraction:** Identifies checkable statements within submitted text.
-- **Context enrichment:** Recognizes entities, dates, quantities and relationships.
-- **Thematic classification:** Connects claims to relevant subject categories.
-- **Evidence retrieval:** Searches for relevant external information and sources.
-- **Evidence comparison:** Identifies supporting, contradicting and insufficient evidence.
-- **Multi-factor scoring:** Evaluates the strength of available evidence.
-- **AI-assisted explanations:** Produces understandable explanations with deterministic fallback.
-- **Uncertainty awareness:** Avoids treating missing evidence as proof of falsity.
-- **Interactive 3D exploration:** Uses a virtual globe and category-based environments to visualize the investigation.
-
-## 🌌 Interactive Exploration
-
-TruthLens transforms fact-checking into an immersive exploration journey.
-
-Depending on the categories identified in the submitted information, the application can navigate through thematic environments:
-
-| Category | Environment |
-|---|---|
-| Literature | Virtual library |
-| Marine Biology | Underwater exploration |
-| History | Historical expedition |
-| Astronomy | Observatory |
-| Aerospace | Space exploration |
-| Gastronomy | Culinary environment |
-| Science | Research laboratory |
-| Technology | Digital network |
-| Geography | Earth exploration |
-| Miscellaneous | Solar system |
-
-Multi-category information can trigger sequential exploration between environments.
-
-The visual journey is designed to make the investigation engaging. It does not determine the factual assessment.
+- **Multilingual Analysis:** Supports English, French, and Modern Standard Arabic.
+- **Claim Extraction:** Identifies factual claims from submitted text.
+- **Evidence Retrieval:** Searches for relevant information and sources.
+- **Evidence Comparison:** Examines supporting and contradicting evidence.
+- **Reliability Assessment:** Uses multiple evidence factors to assess claims.
+- **AI-Assisted Explanations:** Provides understandable explanations of findings.
+- **Interactive 3D Experience:** Visualizes the investigation through immersive environments and an interactive globe.
+- **Uncertainty Awareness:** Distinguishes between insufficient evidence and claims that can be assessed.
 
 ## 🧠 How It Works
 
-TruthLens uses a structured analysis pipeline:
+TruthLens follows an investigation pipeline:
 
-1. **Text preprocessing:** Normalizes the submitted text and detects its language.
-2. **Claim extraction:** Identifies factual statements and preserves their original text and positions.
-3. **Context enrichment:** Extracts entities, dates, quantities and contextual relationships.
-4. **Category classification:** Identifies relevant thematic domains.
-5. **Evidence retrieval:** Generates search queries and collects candidate sources.
-6. **Evidence comparison:** Examines whether retrieved information supports or contradicts each claim.
-7. **Evidence scoring:** Applies a multi-factor method to assess the available evidence.
-8. **Explanation generation:** Produces transparent summaries, limitations and references.
+1. **Input:** The user submits a statement or article.
+2. **Preprocessing:** The text is prepared for multilingual analysis.
+3. **Claim Extraction:** Factual claims are identified.
+4. **Context Enrichment:** Relevant entities and context are extracted.
+5. **Evidence Retrieval:** Relevant sources are searched and collected.
+6. **Evidence Comparison:** Retrieved information is examined for supporting and contradicting evidence.
+7. **Scoring:** Evidence is evaluated using multiple factors.
+8. **Explanation:** The system generates an explanation of the findings.
 
-### Understanding the Results
-
-TruthLens distinguishes between:
-
-- Supporting evidence.
-- Contradicting evidence.
-- Mixed evidence.
-- Insufficient evidence.
-
-The resulting score represents the strength of available evidence, not a calibrated probability that a claim is true.
+The 3D investigation journey provides a visual representation of the analysis. It does not determine the factual reliability of a claim.
 
 ## 🛠️ Technology Stack
 
-### Frontend
+**Frontend**
 - React
-- JavaScript
+- Vite
 - Three.js
-- CSS
 
-### Backend
+**Backend**
 - Python
 - FastAPI
-- Pydantic
-- Pytest
 
-### AI and Information Retrieval
-- GLM-5.3-Flash integration for AI-assisted explanations.
-- Tavily integration for external evidence retrieval.
-- Rule-based and structured NLP processing.
-- Multi-factor evidence scoring.
+**AI and Information Retrieval**
+- Multilingual text processing
+- Claim extraction
+- External search integration
+- Evidence scoring
+- AI-assisted explanation generation
 
-## 🎬 Demonstration
-
-The challenge requires at least three demonstration cases.
-
-1. **Reliable information:** An assertion supported by credible, traceable evidence.
-2. **Misleading information:** An assertion contradicted or materially misrepresented by evidence.
-3. **Difficult to verify:** An assertion for which available evidence is insufficient to reach a reliable conclusion.
-
-**Demonstration video:** `ADD_PUBLIC_DEMONSTRATION_LINK_HERE`
-
-The application also includes example cases accessible through its demonstration interface.
-
-> Live source retrieval requires the relevant provider configuration. Curated offline examples must be distinguished from live search results.
-
-## 📊 Testing
-
-Latest reported automated test results:
-
-- Backend: 213 tests passed.
-- Frontend: 33 tests passed.
-- Production frontend build: successful.
-
-These results correspond to the reported development validation and should be re-run against the final published version.
-
-## 📖 Project Presentation
-
-**Presentation:** `ADD_PUBLIC_PRESENTATION_LINK_HERE`
-
-## ⚙️ Local Installation
+## 🚀 Running Locally
 
 ### Prerequisites
-- Python 3.11+
+
 - Node.js and npm
+- Python 3
 - Git
 
-### Backend
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/balkiscain/TruthLens.git
+cd TruthLens
+```
+
+### 2. Start the backend
 
 ```bash
 cd backend
+```
+
+Create and activate a virtual environment, then install the dependencies:
+
+```bash
 python -m venv .venv
 ```
 
-Activate the virtual environment and install dependencies:
+Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Configure environment variables using the provided `.env.example` template.
-
 Start the API:
 
 ```bash
-uvicorn app.main:app --reload
+uvicorn app.main:app --reload --port 8000
 ```
 
-The API will be available at:
+### 3. Start the frontend
 
-`http://localhost:8000`
-
-### Frontend
-
-In another terminal:
+Open another terminal:
 
 ```bash
 cd frontend
@@ -166,39 +111,35 @@ npm install
 npm run dev
 ```
 
-Open the local development URL printed by Vite.
+The frontend will be available at:
 
-## 🔐 Configuration and Security
+`http://localhost:5173`
 
-API credentials must be configured through environment variables.
+## 🔐 Environment Configuration
 
-Never commit `.env` files, API keys, passwords or private credentials.
+Some features require external API credentials.
 
-Use the provided `.env.example` files as configuration templates.
+Configure the required environment variables using the provided `.env.example` files. Never commit API keys or other secrets to the repository.
+
+## 🎥 Project Demonstration
+
+**Demo Video:** To be added.
+
+## 📊 Project Presentation
+
+**Presentation Slides:** To be added.
 
 ## ⚠️ Limitations
 
-TruthLens is an AI-assisted research tool, not an absolute authority on truth.
+- Results depend on the availability and quality of retrieved sources.
+- Insufficient evidence does not automatically mean that a claim is false.
+- Evidence scores should not be interpreted as calibrated probabilities.
+- AI-generated explanations may require human verification.
 
-Its results may be limited by:
-
-- Search engine coverage and availability.
-- Incomplete or inaccessible sources.
-- Approximate source independence.
-- Complex or ambiguous factual statements.
-- Differences in language support.
-- Limitations of automated evidence comparison.
-- Possible errors in AI-generated explanations.
-
-A lack of evidence does not establish that a statement is false. Users should inspect the original sources and exercise critical judgment.
-
-## 🎯 Project Objective
-
-TruthLens aims to make information verification more transparent, accessible and engaging by combining artificial intelligence, evidence-based reasoning and immersive visualization.
-
-**Investigate. Explore. Question. Understand.**
-
----
+## 👥 Team
 
 Developed for **Nuit de l'Info 2026**.
 
+## 📄 License
+
+Developed as part of the Nuit de l'Info 2026 competition.
