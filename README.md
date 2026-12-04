@@ -2,88 +2,69 @@
 
 **TruthLens** is an AI-assisted fact-checking platform developed for the **Nuit de l'Info 2026** challenge, *« Info ou intox ? »*, proposed by A2TS.
 
-Its goal is to help users evaluate the reliability of online information by extracting claims, gathering supporting and contradicting evidence, comparing sources, and explaining the results in an accessible way.
+Its goal is to help users evaluate the reliability of information by extracting claims, retrieving relevant evidence, comparing sources, and explaining findings.
 
-## 🌐 Live Demo
+## 🌐 Project Access
 
-**Frontend:** https://truth-lens-indol-six.vercel.app
+**Live Frontend:** https://truth-lens-indol-six.vercel.app
 
-**Backend API:** Deployment in progress.
+**Backend:** Available locally. Public backend deployment is not currently available.
 
-> The frontend is publicly deployed. Full analysis functionality will be available once the backend is deployed and connected.
+> The frontend is deployed on Vercel. The complete analysis workflow requires the FastAPI backend to be running locally.
 
 ## ✨ Features
 
-- **Multilingual Analysis:** Supports English, French, and Modern Standard Arabic.
-- **Claim Extraction:** Identifies factual claims from submitted text.
-- **Evidence Retrieval:** Searches for relevant information and sources.
-- **Evidence Comparison:** Examines supporting and contradicting evidence.
-- **Reliability Assessment:** Uses multiple evidence factors to assess claims.
-- **AI-Assisted Explanations:** Provides understandable explanations of findings.
-- **Interactive 3D Experience:** Visualizes the investigation through immersive environments and an interactive globe.
-- **Uncertainty Awareness:** Distinguishes between insufficient evidence and claims that can be assessed.
+- Multilingual analysis: English, French, and Modern Standard Arabic.
+- Factual claim extraction.
+- Context and entity enrichment.
+- Evidence retrieval and source comparison.
+- Multi-factor evidence scoring.
+- AI-assisted explanations.
+- Interactive 3D globe and immersive investigation environments.
+- Explicit handling of uncertainty and insufficient evidence.
 
 ## 🧠 How It Works
 
-TruthLens follows an investigation pipeline:
+1. User submits a statement or article.
+2. Text preprocessing and multilingual analysis.
+3. Factual claim extraction.
+4. Entity and context enrichment.
+5. Evidence retrieval.
+6. Supporting and contradicting evidence comparison.
+7. Evidence scoring.
+8. Explanation generation.
 
-1. **Input:** The user submits a statement or article.
-2. **Preprocessing:** The text is prepared for multilingual analysis.
-3. **Claim Extraction:** Factual claims are identified.
-4. **Context Enrichment:** Relevant entities and context are extracted.
-5. **Evidence Retrieval:** Relevant sources are searched and collected.
-6. **Evidence Comparison:** Retrieved information is examined for supporting and contradicting evidence.
-7. **Scoring:** Evidence is evaluated using multiple factors.
-8. **Explanation:** The system generates an explanation of the findings.
-
-The 3D investigation journey provides a visual representation of the analysis. It does not determine the factual reliability of a claim.
+The 3D journey visualizes the investigation; it does not determine whether a claim is true or false.
 
 ## 🛠️ Technology Stack
 
-**Frontend**
-- React
-- Vite
-- Three.js
+**Frontend:** React, Vite, Three.js
 
-**Backend**
-- Python
-- FastAPI
+**Backend:** Python, FastAPI
 
-**AI and Information Retrieval**
-- Multilingual text processing
-- Claim extraction
-- External search integration
-- Evidence scoring
-- AI-assisted explanation generation
+**AI and Retrieval:** Multilingual text processing, claim extraction, external search integration, evidence scoring, AI-assisted explanations.
 
-## 🚀 Running Locally
+## 🚀 Run Locally
 
-### Prerequisites
-
+### Requirements
 - Node.js and npm
 - Python 3
-- Git
 
-### 1. Clone the repository
+### Clone the repository
 
 ```bash
 git clone https://github.com/balkiscain/TruthLens.git
 cd TruthLens
 ```
 
-### 2. Start the backend
+### Start the backend
 
 ```bash
 cd backend
-```
-
-Create and activate a virtual environment, then install the dependencies:
-
-```bash
 python -m venv .venv
 ```
 
-Windows:
+Activate the environment on Windows:
 
 ```bash
 .venv\Scripts\activate
@@ -95,15 +76,15 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-Start the API:
+Run the API:
 
 ```bash
 uvicorn app.main:app --reload --port 8000
 ```
 
-### 3. Start the frontend
+### Start the frontend
 
-Open another terminal:
+In a second terminal:
 
 ```bash
 cd frontend
@@ -111,34 +92,30 @@ npm install
 npm run dev
 ```
 
-The frontend will be available at:
+Frontend development URL: `http://localhost:5173`
 
-`http://localhost:5173`
+## 🔐 Environment Variables
 
-## 🔐 Environment Configuration
+Configure API credentials using the provided `.env.example` files where applicable. Never commit secrets or API keys.
 
-Some features require external API credentials.
+## 🎥 Demonstration
 
-Configure the required environment variables using the provided `.env.example` files. Never commit API keys or other secrets to the repository.
+Demo video: To be added.
 
-## 🎥 Project Demonstration
+## 📊 Presentation
 
-**Demo Video:** To be added.
-
-## 📊 Project Presentation
-
-**Presentation Slides:** To be added.
+Presentation slides: To be added.
 
 ## ⚠️ Limitations
 
-- Results depend on the availability and quality of retrieved sources.
-- Insufficient evidence does not automatically mean that a claim is false.
-- Evidence scores should not be interpreted as calibrated probabilities.
+- Results depend on the quality and availability of retrieved sources.
+- Lack of evidence does not automatically mean a claim is false.
+- Evidence scores are not calibrated probabilities.
 - AI-generated explanations may require human verification.
 
 ## 👥 Team
 
-Developed for **Nuit de l'Info 2026**.
+Developed for Nuit de l'Info 2026.
 
 ## 📄 License
 
