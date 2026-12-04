@@ -1,0 +1,33 @@
+"""Hand-labeled examples shared by the Step 3 tests and benchmark."""
+
+# (ID, source, expected (language, exact claim) pairs, expected skip reasons)
+EXAMPLES = (
+    ('en-general', 'Water freezes. The Earth orbits the Sun.',
+     (('en', 'Water freezes.'), ('en', 'The Earth orbits the Sun.')), ()),
+    ('en-nonclaims', 'In my opinion, the battery is the best. Did it work? Please write the date. Some people say it lasts forever.',
+     (), ('opinion', 'question', 'instruction_or_nonassertion', 'vague')),
+    ('en-technical', 'Dr. Li reported that the battery can hold 3.5 kWh on 2025-02-10.',
+     (('en', 'Dr. Li reported that the battery can hold 3.5 kWh on 2025-02-10.'),), ()),
+    ('fr-general', 'L’eau bout. La Terre tourne autour du Soleil.',
+     (('fr', 'L’eau bout.'), ('fr', 'La Terre tourne autour du Soleil.')), ()),
+    ('fr-compound', 'Les ventes ont augmenté de 12,5 % et les coûts ont baissé en 2025.',
+     (('fr', 'Les ventes ont augmenté de 12,5 %'), ('fr', 'les coûts ont baissé en 2025.')), ()),
+    ('fr-nonclaims', 'À mon avis, le train est magnifique. Pourquoi est-il ici ? Veuillez fermer la porte. On dit que les ventes ont augmenté.',
+     (), ('opinion', 'question', 'instruction_or_nonassertion', 'vague')),
+    ('ar-general', 'يَغْلِي الماء. تَدُورُ الأرضُ حولَ الشمسِ. الأرض كروية.',
+     (('ar', 'يَغْلِي الماء.'), ('ar', 'تَدُورُ الأرضُ حولَ الشمسِ.'), ('ar', 'الأرض كروية.')), ()),
+    ('mixed-unsupported-clause', 'The train opened in 2025; Das Wasser ist kalt.',
+     (('en', 'The train opened in 2025'),), ('unsupported_language',)),
+    ('ar-compound', 'بلغت المبيعات ١٢٫٥٪ في ٢٠٢٥؛ ارتفعت الأرباح في ٢٠٢٦۔',
+     (('ar', 'بلغت المبيعات ١٢٫٥٪ في ٢٠٢٥'), ('ar', 'ارتفعت الأرباح في ٢٠٢٦۔')), ()),
+    ('ar-nonclaims', 'في رأيي، هذا هو المنتج الأفضل. هل ارتفعت المبيعات؟ اكتب هذا الرقم. يقال إن المبيعات ارتفعت.',
+     (), ('opinion', 'question', 'instruction_or_nonassertion', 'vague')),
+    ('mixed-paragraph', 'The train opened in 2025. Les ventes ont augmenté. يقع المقر في القاهرة.',
+     (('en', 'The train opened in 2025.'), ('fr', 'Les ventes ont augmenté.'), ('ar', 'يقع المقر في القاهرة.')), ()),
+    ('mixed-clause', 'The station opened in 2025; بلغ عدد الزوار ٣٠٠٠ في ٢٠٢٦.',
+     (('en', 'The station opened in 2025'), ('ar', 'بلغ عدد الزوار ٣٠٠٠ في ٢٠٢٦.')), ()),
+    ('unsupported', 'Los investigadores descubrieron una batería. Das Wasser ist kalt. Это короткий тест. دانشگاه تهران در ایران است.',
+     (), ('unsupported_language',) * 4),
+    ('ambiguous', 'Battery. 42. 😊', (), ('unknown_language',) * 3),
+    ('no-claims', 'The battery in the lab. La batterie dans le laboratoire.', (), ('non_claim', 'non_claim')),
+)

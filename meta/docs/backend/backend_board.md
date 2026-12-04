@@ -6,7 +6,7 @@ TYPE: board
 # TruthLens Backend
 
 SUMMARY: FastAPI foundation: health check, analyze placeholder, env config & CORS
-TEST_RUN: all — 16 tests, ~0.9s, 16/16 green (2026-12-03)
+TEST_RUN: all — 39 tests, 2.68s, 39/39 green (2026-12-04)
 
 NODES: |
   health:
@@ -29,13 +29,20 @@ NODES: |
     text: "Cleans submitted text (whitespace) and detects EN/FR language. No ML models."
     color: teal
     notes: [docs.backend.preprocessing_req]
+  claims:
+    title: Claim extraction (service)
+    text: "Extracts EN/FR/MSA factual candidates and source spans. Not exposed by the API."
+    color: green
+    notes: [docs.backend.claims_req]
 
 EDGES: |
   - {from: config, to: analyze, label: limits}
   - {from: analyze, to: preprocess, label: pipeline}
+  - {from: preprocess, to: claims, label: PreprocessingResult}
 
 LAYOUT: |
   health: {x: 0, y: 0}
   analyze: {x: 280, y: 0}
   config: {x: 560, y: 0}
   preprocess: {x: 840, y: 0}
+  claims: {x: 1120, y: 0}
